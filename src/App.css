@@ -1,38 +1,327 @@
-.App {
+@font-face {
+  font-family: "AURADEMO";
+  src: url("./assets/AURADEMO.ttf");
+}
+@font-face {
+  font-family: "Melissa";
+  src: url("./assets/Melissa.ttf");
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #fff;
+  color: #111;
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+
+.navbar {
+  width: 100%;
+  height: 55px;
+
+  background: rgb(50, 17, 18);
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 60px;
+
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* LEFT NAV LINKS */
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+
+  flex: 1;
+}
+
+.nav-links li {
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  font-size: 16px;
+  color: white;
+  margin-top: 10px;
+
+  font-family: "AURADEMO", sans-serif;
+
+  letter-spacing: 2px;
+}
+
+.nav-links li:hover {
+  color: #d6b08c;
+}
+
+/* CENTER LOGO */
+
+.logo-container {
+  position: absolute;
+
+  left: 50%;
+  margin-top: 25px;
+  transform: translateX(-50%);
+}
+
+.logo-image {
+  width: 200px;
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* RIGHT CART */
+
+.cart-btn {
+  margin-left: auto;
+
+  background: white;
+  color: black;
+
+  padding: 10px 22px;
+
+  border-radius: 30px;
+
+  cursor: pointer;
+
+  font-family: "AURADEMO", sans-serif;
+
+  letter-spacing: 1px;
+
+  transition: 0.3s;
+}
+
+.cart-btn:hover {
+  background: black;
+  color: white;
+
+  border: 1px solid white;
+}
+
+/* HERO */
+
+.hero {
+  width: 100%;
+  height: 100vh;
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+}
+
+/* DARK OVERLAY */
+
+.overlay {
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.25);
+
+  position: absolute;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+
+  padding-left: 100px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* HERO BUTTON */
+
+.hero-content button {
+  padding: 15px 40px;
+
+  border: none;
+
+  background: white;
+  color: black;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  font-family: "AURADEMO", sans-serif;
+
+  letter-spacing: 2px;
+
+  transition: 0.3s;
+
+  margin-top: 400px;
+}
+
+.hero-content button:hover {
+  background: rgb(50, 17, 18);
+  color: white;
+}
+
+/* PRODUCTS SECTION */
+
+.section {
+  padding: 100px 60px;
+}
+
+.section h2 {
   text-align: center;
+
+  margin-bottom: 60px;
+
+  font-size: 45px;
+
+  font-family: "AURADEMO", sans-serif;
+
+  letter-spacing: 4px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* PRODUCTS GRID */
+
+.products {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+
+  gap: 40px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* PRODUCT CARD */
+
+.product-card {
+  background: white;
+
+  border-radius: 0;
+
+  overflow: hidden;
+
+  transition: 0.3s;
+
+  box-shadow: none;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.product-card:hover {
+  transform: translateY(-10px);
+}
+
+/* PRODUCT IMAGE */
+
+.product-card img {
+  width: 40%;
+
+  height: 500px;
+
+  object-fit: contain;
+
+  background: #f5f5f5;
+}
+
+/* PRODUCT INFO */
+
+.product-info {
+  padding: 25px;
+
+  text-align: center;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  margin-left: -800px;
+}
+
+.product-info h3 {
+  margin-bottom: 20px;
+
+  font-size: 20px;
+
+  font-family: "Melissa";
+}
+
+.product-info p {
+  margin-bottom: 20px;
+
+  color: gray;
+
+  font-size: 15px;
+  font-family: "Melissa";
+}
+
+/* PRODUCT BUTTON */
+
+.product-info button {
+  padding: 12px 25px;
+
+  border: none;
+
+  background: rgb(50, 17, 18);
   color: white;
+
+  cursor: pointer;
+
+  font-family: "Melissa";
+
+  letter-spacing: 2px;
+
+  transition: 0.3s;
 }
 
-.App-link {
-  color: #61dafb;
+.product-info button:hover {
+  background: black;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* CART SECTION */
+
+.cart-section {
+  padding: 80px 60px;
+
+  background: #f7f7f7;
+}
+
+.cart-section h2 {
+  margin-bottom: 30px;
+
+  font-size: 38px;
+
+  font-family: "AURADEMO", sans-serif;
+}
+
+/* CART ITEM */
+
+.cart-item {
+  background: white;
+
+  padding: 18px;
+
+  margin-bottom: 15px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+  font-family: "AURADEMO", sans-serif;
 }
