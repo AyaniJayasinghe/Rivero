@@ -1,115 +1,133 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import "./App.css";
+
 import heroImage from "./assets/hero.jpeg";
 import logo from "./assets/logo.png";
 import productImage from "./assets/product.png";
 
 function App() {
-  const [cart, setCart] = useState([]);
-  const [scrolled, setScrolled] = useState(false);
+  const [openMenu,setOpenMenu]=useState(null);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  const addToCart = (name, price) => {
-    setCart([...cart, { name, price }]);
-  };
-
-  const products = [
+  const products=[
     {
-      name: "Noir Dottie Frill Top",
-      price: 3000,
-      img: productImage,
-    },
+      name:"Noir Dottie Frill Top",
+      price:3000,
+      img:productImage
+    }
   ];
 
-  return (
+  const menus={
+    drop:["JUST IN","FEATURED DROP","BEST SELLERS","RESTOCKED FAVORITES"],
+    shop:["ALL PRODUCTS","DRESSES","TOPS","SKIRTS","PANTS"],
+    campaign:["LUMEA VOL 01","RIVERO ORIGINAL"],
+    sale:["LAST CHANCE","FINAL PIECES","ARCHIVE SALE"]
+  };
+
+  return(
     <div className="app">
 
-      {/* NAVBAR */}
-      <nav className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
+      <header 
+        className="header"
+        onMouseLeave={()=>setOpenMenu(null)}
+      >
 
-        {/* LEFT LINKS */}
-        <ul className="nav-links">
-          <li>NEW DROP</li>
-          <li>SHOP ALL</li>
-          <li>CAMPAIGNS</li>
-          <li>SALE</li>
-        </ul>
+        <nav className="navbar">
 
-        {/* CENTER LOGO */}
-        <div className="logo-container">
-          <img src={logo} alt="Rivero Logo" className="logo-image" />
-        </div>
+          <ul className="nav-links">
 
-      </nav>
+            <li onMouseEnter={()=>setOpenMenu("drop")}>
+              NEW DROP
+            </li>
 
-      {/* HERO SECTION */}
+            <li onMouseEnter={()=>setOpenMenu("shop")}>
+              SHOP ALL
+            </li>
+
+            <li onMouseEnter={()=>setOpenMenu("campaign")}>
+              CAMPAIGNS
+            </li>
+
+            <li onMouseEnter={()=>setOpenMenu("sale")}>
+              SALE
+            </li>
+
+          </ul>
+
+
+          <img
+            src={logo}
+            className="logo-image"
+            alt="Rivero"
+          />
+
+        </nav>
+
+
+        {openMenu && (
+          <div className={`dropdown ${openMenu}`}>
+
+            {menus[openMenu].map((item,index)=>(
+
+              <p key={index}>{item}</p>
+
+            ))}
+
+          </div>
+        )}
+
+      </header>
+
+
+
       <section
         className="hero"
         style={{
-          backgroundImage: `url(${heroImage})`,
+          backgroundImage:`url(${heroImage})`
         }}
       >
+
         <div className="overlay"></div>
 
         <div className="hero-content">
-          <button>SHOP NOW</button>
+
+          <button>
+            SHOP NOW
+          </button>
+
         </div>
+
       </section>
 
-      {/* PRODUCTS */}
+
+
       <section className="section">
 
         <div className="products">
-          {products.map((product, index) => (
+
+          {products.map((item,index)=>(
+
             <div className="product-card" key={index}>
-              <img src={product.img} alt={product.name} />
+
+              <img src={item.img} alt={item.name}/>
 
               <div className="product-info">
-                <h3>{product.name}</h3>
 
-                <p>Rs {product.price}.00</p>
+                <h3>{item.name}</h3>
 
-                <button
-                  onClick={() =>
-                    addToCart(product.name, product.price)
-                  }
-                >
-                  Add To Cart
+                <p>Rs {item.price}.00</p>
+
+                <button>
+                  ADD TO CART
                 </button>
+
               </div>
+
             </div>
+
           ))}
+
         </div>
-      </section>
 
-      {/* CART */}
-      <section className="cart-section">
-        <h2>Your Cart</h2>
-
-        {cart.length === 0 ? (
-          <p>No items added.</p>
-        ) : (
-          cart.map((item, index) => (
-            <div className="cart-item" key={index}>
-              {item.name} - Rs {item.price}.00
-            </div>
-          ))
-        )}
       </section>
 
     </div>
