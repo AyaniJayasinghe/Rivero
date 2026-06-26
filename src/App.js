@@ -1,12 +1,16 @@
 import { useState } from "react";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import "./App.css";
 
 import heroImage from "./assets/hero.jpeg";
 import logo from "./assets/logo.png";
 import productImage from "./assets/product.png";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 
-function App() {
+function Home() {
   const [openMenu,setOpenMenu]=useState(null);
+  const navigate = useNavigate();
 
   const products=[
     {
@@ -21,6 +25,10 @@ function App() {
     shop:["ALL PRODUCTS","DRESSES","TOPS","SKIRTS","PANTS"],
     campaign:["LUMEA VOL 01","RIVERO ORIGINAL"],
     sale:["LAST CHANCE","FINAL PIECES","ARCHIVE SALE"]
+  };
+
+  const handleAddToCart = () => {
+    navigate("/cart");
   };
 
   return(
@@ -116,7 +124,7 @@ function App() {
 
                 <p>Rs {item.price}.00</p>
 
-                <button>
+                <button onClick={handleAddToCart}>
                   ADD TO CART
                 </button>
 
@@ -131,6 +139,18 @@ function App() {
       </section>
 
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
